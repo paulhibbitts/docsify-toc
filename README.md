@@ -19,6 +19,7 @@ This fork includes fixes and a mobile UX improvement on top of the original plug
 - **Fixed:** the mobile layout forced the ToC (and page) to a fixed pixel width, which could force horizontal scrolling / a zoomed-out layout on narrow phone viewports.
 - **Fixed:** a couple of edge cases in the list-building code that could throw when jumping between heading levels.
 - **Added:** on mobile, the ToC is now a collapsible "On this page" accordion instead of an always-open list, so it no longer pushes page content down by a full screen's height before a reader reaches the article.
+- **Added:** the section being read is highlighted as the page scrolls, while the ToC is beside the page.
 
 ## To use
 
