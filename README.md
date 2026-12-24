@@ -20,6 +20,7 @@ This fork includes fixes and a mobile UX improvement on top of the original plug
 - **Fixed:** a couple of edge cases in the list-building code that could throw when jumping between heading levels.
 - **Added:** on mobile, the ToC is now a collapsible "On this page" accordion instead of an always-open list, so it no longer pushes page content down by a full screen's height before a reader reaches the article.
 - **Added:** the section being read is highlighted as the page scrolls, while the ToC is beside the page.
+- **Changed:** titles inside cards (`class="card"`) are left out, and pages with fewer than two headings to list no longer show a ToC.
 
 ## To use
 
