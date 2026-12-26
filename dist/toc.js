@@ -91,19 +91,29 @@ var waitForMoveToEnd = function() {
   }, 200);
 };
 
-// Follows clicks in the table of contents and in the sidebar
-var onClick = function(e) {
-  var clickedLink = e.target.closest('a');
-  if (!clickedLink) {
-    return;
-  }
+// Highlights the heading that an address links to, if it is on this page
+var highlightHeadingAt = function(address) {
   tocItems.forEach(function(item) {
-    if (item.link.href === clickedLink.href) {
+    if (item.link.href === address) {
       clickedHeading = item.heading;
       highlightLink(item.link);
+      keepLinkInView(item.link);
       waitForMoveToEnd();
     }
   });
+};
+
+// Follows clicks in the table of contents and in the sidebar
+var onClick = function(e) {
+  var clickedLink = e.target.closest('a');
+  if (clickedLink) {
+    highlightHeadingAt(clickedLink.href);
+  }
+};
+
+// Follows links straight to a heading, and the Back and Forward buttons
+var onAddressChange = function() {
+  highlightHeadingAt(window.location.href);
 };
 
 // Highlights the last heading above the middle of the window, like Docsify's
@@ -282,6 +292,7 @@ function plugin(hook, vm) {
     window.addEventListener('resize', scheduleNavbarHeightUpdate);
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('click', onClick);
+    window.addEventListener('popstate', onAddressChange);
     window.addEventListener('resize', onPageResize);
     new ResizeObserver(onPageResize).observe(window.Docsify.dom.find('.markdown-section'));
   });
@@ -347,8 +358,12 @@ function plugin(hook, vm) {
       tocChild[0].parentNode.removeChild(tocChild[0]);
     }
 
+    // Screen readers use this as the name of the table of contents
+    nav.setAttribute('aria-label', toggle.textContent);
+
     nav.appendChild(container);
     highlightCurrentHeading();
+    onAddressChange();
   });
 }
 
