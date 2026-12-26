@@ -41,14 +41,17 @@ var aTag = function(src) {
 // Each heading on the page and its link in the table of contents
 var tocItems = [];
 
-// The heading whose link was last clicked, and where it came to rest
+// The heading whose link was last clicked, and the closest it has been to the
+// top of the window
 var clickedHeading = null;
-var clickedHeadingTop = 0;
-var movingToHeading = false;
-var movingTimer = null;
+var closestDistance = 0;
 
 var getTop = function(heading) {
   return heading.getBoundingClientRect().top;
+};
+
+var getDistanceFromTop = function(heading) {
+  return Math.abs(getTop(heading));
 };
 
 var highlightLink = function(currentLink) {
@@ -79,26 +82,14 @@ var keepLinkInView = function(link) {
   }
 };
 
-// Waits until the page has been still for a moment
-var waitForMoveToEnd = function() {
-  movingToHeading = true;
-  clearTimeout(movingTimer);
-  movingTimer = setTimeout(function() {
-    movingToHeading = false;
-    if (clickedHeading) {
-      clickedHeadingTop = getTop(clickedHeading);
-    }
-  }, 200);
-};
-
 // Highlights the heading that an address links to, if it is on this page
 var highlightHeadingAt = function(address) {
   tocItems.forEach(function(item) {
     if (item.link.href === address) {
       clickedHeading = item.heading;
       highlightLink(item.link);
+      closestDistance = getDistanceFromTop(item.heading);
       keepLinkInView(item.link);
-      waitForMoveToEnd();
     }
   });
 };
@@ -149,21 +140,21 @@ var highlightCurrentHeading = function() {
 
 // The page's height changes as images and embeds load, or with the window
 var onPageResize = function() {
-  if (!clickedHeading) {
+  if (clickedHeading) {
+    closestDistance = getDistanceFromTop(clickedHeading);
+  } else {
     highlightCurrentHeading();
   }
 };
 
+// Keeps a clicked link highlighted while the page moves to its heading, and
+// until the reader scrolls away from it
 var onScroll = function() {
-  if (movingToHeading) {
-    waitForMoveToEnd();
-    return;
-  }
-
-  // Keep a clicked link highlighted until the reader scrolls away from it
   if (clickedHeading) {
-    var distance = Math.abs(getTop(clickedHeading) - clickedHeadingTop);
-    if (distance < 40) {
+    var distance = getDistanceFromTop(clickedHeading);
+    closestDistance = Math.min(closestDistance, distance);
+
+    if (distance < closestDistance + 100) {
       return;
     }
     clickedHeading = null;
@@ -234,8 +225,6 @@ var buildTOC = function(options) {
 
   tocItems = [];
   clickedHeading = null;
-  movingToHeading = false;
-  clearTimeout(movingTimer);
 
   headers.reduce(function(prev, curr, index) {
     var currentLevel = getLevel(curr.tagName);
