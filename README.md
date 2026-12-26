@@ -24,6 +24,8 @@ This fork adds Docsify 5 support, a highlight that follows the section being rea
 - **Changed:** titles inside cards (`class="card"`) are left out, and pages with fewer than two headings to list no longer show a ToC.
 - **Changed:** text beside the ToC keeps to the site's own maximum width (`--content-max-width`).
 
+Updates in this fork built by Paul Hibbitts and Claude Code.
+
 ## To use
 
 Download `dist/toc.css` and `dist/toc.js` from this repo and copy them into your own site (e.g. `assets/vendor/docsify-toc/`), then reference them with relative paths:
