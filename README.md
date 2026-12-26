@@ -11,6 +11,8 @@
 
 This fork was created for use with my own [Docsify-This](https://github.com/hibbitts-design/docsify-this) and various Docsify Starter Kit projects. It also works with standard Docsify 5 sites.
 
+**View the demo:** https://paulhibbitts.github.io/docsify-toc-demo/ (a standard Docsify 5 site)
+
 ## Changes in this fork
 
 This fork adds Docsify 5 support, a highlight that follows the section being read, a menu for phones and several fixes to the original plugin:
