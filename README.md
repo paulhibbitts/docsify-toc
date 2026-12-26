@@ -23,7 +23,7 @@ This fork adds Docsify 5 support, a highlight that follows the section being rea
 - **Fixed:** a couple of edge cases in the list-building code that could throw when jumping between heading levels.
 - **Added:** on mobile, the ToC is now a collapsible "On this page" accordion instead of an always-open list, so it no longer pushes page content down by a full screen's height before a reader reaches the article.
 - **Added:** the section being read is highlighted as the page scrolls, while the ToC is beside the page.
-- **Changed:** titles inside cards (`class="card"`) are left out, and pages with fewer than two headings to list no longer show a ToC.
+- **Changed:** titles inside cards (`class="card"`) are left out, and pages with fewer than three headings to list no longer show a ToC.
 - **Changed:** text beside the ToC keeps to the site's own maximum width (`--content-max-width`).
 
 Updates in this fork built by Paul Hibbitts and Claude Code.
